@@ -26,8 +26,7 @@ Item {
     }
     return list;
   }
-  readonly property var cliampPlayer: CliampPlayer {
-  }
+  readonly property var cliampPlayer: CliampPlayer {}
 
   function isCliampMpris(player) {
     if (!player)
@@ -259,17 +258,17 @@ Item {
         list.push(p);
     }
     list.sort(function (a, b) {
-        if (!!a.isPlaying !== !!b.isPlaying)
-          return a.isPlaying ? -1 : 1;
-        if (isProxyPlayer(a) !== isProxyPlayer(b))
-          return isProxyPlayer(a) ? 1 : -1;
-        if (a.isPlaying && b.isPlaying) {
-          var orderDelta = playerOrder(a, 1000) - playerOrder(b, 1000);
-          if (orderDelta !== 0)
-            return orderDelta;
-        }
-        return labelFor(a).localeCompare(labelFor(b));
-      });
+      if (!!a.isPlaying !== !!b.isPlaying)
+        return a.isPlaying ? -1 : 1;
+      if (isProxyPlayer(a) !== isProxyPlayer(b))
+        return isProxyPlayer(a) ? 1 : -1;
+      if (a.isPlaying && b.isPlaying) {
+        var orderDelta = playerOrder(a, 1000) - playerOrder(b, 1000);
+        if (orderDelta !== 0)
+          return orderDelta;
+      }
+      return labelFor(a).localeCompare(labelFor(b));
+    });
     return list;
   }
 
@@ -281,10 +280,10 @@ Item {
         list.push(p);
     }
     list.sort(function (a, b) {
-        if (isProxyPlayer(a) !== isProxyPlayer(b))
-          return isProxyPlayer(a) ? 1 : -1;
-        return labelFor(a).localeCompare(labelFor(b));
-      });
+      if (isProxyPlayer(a) !== isProxyPlayer(b))
+        return isProxyPlayer(a) ? 1 : -1;
+      return labelFor(a).localeCompare(labelFor(b));
+    });
     return list;
   }
 
@@ -376,9 +375,9 @@ Item {
     if (!shell)
       return;
     shell.summon("omarchy.osd", JSON.stringify({
-          "icon": iconName || "media",
-          "message": osdMessage(player || activePlayer, actionLabel)
-        }));
+      "icon": iconName || "media",
+      "message": osdMessage(player || activePlayer, actionLabel)
+    }));
   }
 
   function scheduleOsd(actionLabel, iconName, player, waitForTrackChange, beforeTrackSignature) {
@@ -394,8 +393,8 @@ Item {
       trackOsdTimer.restart();
     } else {
       Qt.callLater(function () {
-          root.showOsd(actionLabel, iconName, player);
-        });
+        root.showOsd(actionLabel, iconName, player);
+      });
     }
   }
 
@@ -481,8 +480,8 @@ Item {
     }
     if (showFeedback !== false)
       Qt.callLater(function () {
-          root.showOsd("Source", "media-source", next);
-        });
+        root.showOsd("Source", "media-source", next);
+      });
     return true;
   }
 
@@ -616,19 +615,19 @@ Item {
   function statusJson() {
     var p = activePlayer;
     return JSON.stringify({
-        "hasPlayer": p !== null,
-        "hasMedia": root.hasMedia,
-        "playing": p ? !!p.isPlaying : false,
-        "identity": p ? (p.identity || "") : "",
-        "desktopEntry": p ? (p.desktopEntry || "") : "",
-        "title": p ? (p.trackTitle || "") : "",
-        "artist": p ? (p.trackArtist || "") : "",
-        "album": p && p.trackAlbum ? p.trackAlbum : "",
-        "artUrl": p && p.trackArtUrl ? p.trackArtUrl : "",
-        "canGoNext": p ? !!p.canGoNext : false,
-        "canGoPrevious": p ? !!p.canGoPrevious : false,
-        "canTogglePlaying": p ? !!p.canTogglePlaying : false
-      });
+      "hasPlayer": p !== null,
+      "hasMedia": root.hasMedia,
+      "playing": p ? !!p.isPlaying : false,
+      "identity": p ? (p.identity || "") : "",
+      "desktopEntry": p ? (p.desktopEntry || "") : "",
+      "title": p ? (p.trackTitle || "") : "",
+      "artist": p ? (p.trackArtist || "") : "",
+      "album": p && p.trackAlbum ? p.trackAlbum : "",
+      "artUrl": p && p.trackArtUrl ? p.trackArtUrl : "",
+      "canGoNext": p ? !!p.canGoNext : false,
+      "canGoPrevious": p ? !!p.canGoPrevious : false,
+      "canTogglePlaying": p ? !!p.canTogglePlaying : false
+    });
   }
 
   IpcHandler {

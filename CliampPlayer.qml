@@ -102,8 +102,7 @@ Item {
   function killResolveProc() {
     try {
       resolveProc.signal(9);
-    } catch (e) {
-    }
+    } catch (e) {}
     resolveProc.running = false;
   }
 
@@ -116,8 +115,7 @@ Item {
   function killStatusProc() {
     try {
       statusProc.signal(9);
-    } catch (e) {
-    }
+    } catch (e) {}
     statusProc.running = false;
   }
 

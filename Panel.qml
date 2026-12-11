@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import Quickshell.Services.Mpris
 import "shared" as MediaShared
 
@@ -28,8 +29,8 @@ Panel {
   readonly property string artist: activePlayer ? (activePlayer.trackArtist || "") : ""
   readonly property string album: activePlayer && activePlayer.trackAlbum ? activePlayer.trackAlbum : ""
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color accent: Color.accent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color accent: Commons.Color.accent
   readonly property color secondaryText: Qt.darker(foreground, 1.3)
   readonly property color tertiaryText: Qt.darker(foreground, 1.6)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
@@ -436,8 +437,8 @@ Panel {
                 root.mediaService.seekCliamp(val);
               }
               Qt.callLater(function () {
-                  root._dragging = false;
-                });
+                root._dragging = false;
+              });
             }
           }
 
